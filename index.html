@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Astroterapéutica · Roadmap de Proyectos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="app-shell">
+      <header class="cosmic-header">
+        <div class="cosmic-header__inner">
+          <div class="brand-cluster">
+            <img
+              src="/assets/logo-astroterapeutica.webp"
+              alt="Astroterapéutica"
+              class="brand-logo-img"
+            />
+            <span class="brand-divider"></span>
+            <div class="header-titles">
+              <h1>Roadmap de Proyectos</h1>
+              <p>Avance, sprints y próximos hitos</p>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <span id="source-badge" class="source-pill">Notion Sync</span>
+            <span id="updated-pill" class="updated-pill">Última actualización: 11 dic 2026</span>
+            <button
+              type="button"
+              id="refresh-btn"
+              class="refresh-btn"
+              title="Actualizar desde Notion"
+            >
+              ↻ Actualizar
+            </button>
+            <button
+              type="button"
+              id="present-btn"
+              class="present-btn"
+              title="Modo Presentación (tecla P)"
+            >
+              ⛶ Presentar
+            </button>
+            <a
+              id="open-notion-link"
+              class="notion-btn"
+              href="https://app.notion.com/p/4312ec8684c981198b4af53f162820ac"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver en Notion ↗
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-container">
+        <section class="toolbar">
+          <div class="toolbar-left">
+            <div class="view-switcher" role="tablist" aria-label="Vista del roadmap">
+              <button class="tab-btn is-active" data-view="overview" role="tab" aria-selected="true">
+                <span class="tab-icon">⊞</span> Vista general
+              </button>
+              <button class="tab-btn" data-view="by-project" role="tab" aria-selected="false">
+                <span class="tab-icon">☰</span> Por proyecto
+              </button>
+            </div>
+
+            <div class="focus-pills" role="group" aria-label="Filtro rápido de exposición">
+              <button type="button" class="focus-pill is-active" data-filter="all">Todos</button>
+              <button type="button" class="focus-pill" data-filter="in-progress">En curso</button>
+              <button type="button" class="focus-pill" data-filter="decisions">⚡ Decisiones</button>
+            </div>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="week-nav" role="group" aria-label="Navegación de semanas">
+              <button type="button" id="prev-week-btn" class="nav-arrow-btn" title="Retroceder 1 semana (←)">
+                ‹
+              </button>
+              <button type="button" id="today-week-btn" class="nav-today-btn" title="Volver a la semana actual">
+                Hoy
+              </button>
+              <div class="nav-range-wrap">
+                <span id="window-range-label" class="nav-range-label">6 semanas</span>
+                <div class="nav-scrubber" aria-hidden="true">
+                  <div id="nav-scrubber-thumb" class="nav-scrubber__thumb"></div>
+                </div>
+              </div>
+              <button type="button" id="next-week-btn" class="nav-arrow-btn" title="Avanzar 1 semana (→)">
+                ›
+              </button>
+            </div>
+
+            <label class="horizon-control">
+              <span>Columnas:</span>
+              <select id="horizon-select" aria-label="Cantidad de semanas visibles">
+                <option value="6" selected>6 sem</option>
+                <option value="5">5 sem</option>
+                <option value="4">4 sem</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section id="kpi-grid" class="kpi-grid" aria-label="Indicadores principales"></section>
+
+        <section class="workspace-grid">
+          <div class="main-panel">
+            <div id="overview-card" class="roadmap-card"></div>
+            <div id="by-project-list" class="project-cards-list is-hidden"></div>
+
+            <section class="milestones-section">
+              <div class="section-head">
+                <h2><span>📅</span> Próximos hitos</h2>
+                <span class="kbd-hint">Atajos: <code>←</code> <code>→</code> deslizar semanas · <code>P</code> presentar</span>
+              </div>
+              <div id="milestones-grid" class="milestones-grid"></div>
+            </section>
+          </div>
+
+          <aside id="detail-drawer" class="detail-drawer" aria-label="Detalle del sprint">
+            <div class="drawer-empty">Seleccioná un sprint o hito para ver el detalle.</div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
